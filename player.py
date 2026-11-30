@@ -1,8 +1,34 @@
 """Define the Player class."""
 
 class Player():
-    """The Player class represents the player in the game."""
+    """The Player class represents the player in the game.
+    Un joueur possède un nom et un lieu actuel, et peut se déplacer d'un lieu à un autre.
 
+    Attributs :
+        name (str) : Le nom du joueur.
+        current_room (Room) : Le lieu dans lequel se trouve actuellement le joueur.
+
+    Méthodes :
+        __init__(self, name) : Initialise un nouveau joueur.
+        move(self, direction) : Déplace le joueur dans la direction indiquée.
+
+    Exemples :
+        >>> from room import Room
+        >>> player = Player("Alice")
+        >>> player.name
+        'Alice'
+        >>> room1 = Room("Room1", "une première pièce")
+        >>> room2 = Room("Room2", "une deuxième pièce")
+        >>> room1.exits["N"] = room2
+        >>> player.current_room = room1
+        >>> player.move("N")
+        <BLANKLINE>
+        Vous êtes dans une deuxième pièce
+        <BLANKLINE>
+        Sorties:
+        <BLANKLINE>
+        True
+    """
 
     def __init__(self, name):
         """

@@ -1,8 +1,28 @@
 """# Define the Room class."""
 
 class Room:
-    """The Room class represents a room in the game."""
+    """The Room class represents a room in the game.
+    Chaque lieu possède un nom, une description, une image optionnelle et des sorties vers d'autres lieux.
 
+    Attributs :
+        name (str) : Le nom du lieu.
+        description (str) : La description du lieu.
+        image (str) : Le nom du fichier image associé au lieu (optionnel).
+        exits (dict) : Dictionnaire associant les directions ('N', 'E', 'S', 'O') aux lieux voisins.
+
+    Méthodes :
+        __init__(self, name, description, image=None) : Initialise un lieu.
+        get_exit(self, direction) : Retourne le lieu dans la direction donnée s'il existe.
+        get_exit_string(self) : Retourne une chaîne de caractères listant les sorties disponibles.
+        get_long_description(self) : Retourne la description complète du lieu avec ses sorties.
+
+    Exemples :
+        >>> room1 = Room("Hall", "un grand hall")
+        >>> room2 = Room("Kitchen", "une cuisine")
+        >>> room1.exits["N"] = room2
+        >>> room1.get_exit("N") == room2
+        True
+    """
 
     # Define the constructor.
     def __init__(self, name, description, image=None):
