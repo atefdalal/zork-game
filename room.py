@@ -80,4 +80,4 @@ class Room:
         Sorties: ...
         <BLANKLINE>
         """
-        return f"\nVous êtes {self.description}\n\n{self.get_exit_string()}\n"
+        return f"\nVous êtes dans {self.description}\n\n{self.get_exit_string()}\n"

@@ -50,22 +50,22 @@ class Game:
     def _setup_rooms(self):
         """Initialize all rooms and their exits."""
         # Create rooms with their associated images
-        s = "dans une forêt enchantée, avec une brise légère à travers la cime des arbres."
+        s = "une forêt enchantée, avec une brise légère à travers la cime des arbres."
         forest = Room("Forest", s, image="forest.png")
 
-        s = "dans une immense tour en pierre qui s'élève au dessus des nuages."
+        s = "une immense tour en pierre qui s'élève au dessus des nuages."
         tower = Room("Tower", s, image="tower.png")
 
-        s = "dans une grotte profonde et sombre. Des voix proviennent des profondeurs."
+        s = "une grotte profonde et sombre. Des voix proviennent des profondeurs."
         cave = Room("Cave", s, image="cave.png")
 
-        s = "dans un chalet au toit de chaume. Une épaisse fumée verte sort de la cheminée."
+        s = "un chalet au toit de chaume. Une épaisse fumée verte sort de la cheminée."
         cottage = Room("Cottage", s, image="cottage.png")
 
-        s = "dans un marécage vaseux, sombre et ténébreux. L'eau bouillonne."
+        s = "un marécage vaseux, sombre et ténébreux. L'eau bouillonne."
         swamp = Room("Swamp", s, image="swamp.png")
 
-        s = "dans un château fort avec un pont levis et des tours à la flèche en or massif."
+        s = "un château fort avec un pont levis et des tours à la flèche en or massif."
         castle = Room("Castle", s, image="castle.png")
 
         # Add rooms to game
