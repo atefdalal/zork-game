@@ -20,15 +20,6 @@ Cette version sert à introduire la notion d'interface graphique, et doit être 
 - Python 3.x
 - Tkinter (inclus avec Python)
 
-## Installation
-
-Pour récupérer la branche :
-
-```bash
-git fetch upstream
-git switch tba-tk
-```
-
 ## Lancement du jeu
 
 Pour démarrer le jeu, exécuter simplement :
