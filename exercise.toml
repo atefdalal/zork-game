@@ -1,0 +1,2 @@
+name = "tba"
+test_command = ["python3", "-m", "pytest"]
