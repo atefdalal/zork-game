@@ -2,13 +2,10 @@
 
 import pytest
 
-from actions import Actions
-from game import Game
-from item import Item
-
-
 @pytest.fixture
 def game():
+    from game import Game
+
     value = Game()
     value.setup(player_name="Alice")
     return value
@@ -98,6 +95,8 @@ def test_history_command_is_registered_and_prints_history(game, capsys):
 
 
 def test_back_returns_to_previous_room_and_consumes_history(game, capsys):
+    from actions import Actions
+
     starting_room = game.player.current_room
     direction, destination = first_exit(starting_room)
     game.player.move(direction)
@@ -110,6 +109,8 @@ def test_back_returns_to_previous_room_and_consumes_history(game, capsys):
 
 
 def test_back_can_unwind_multiple_moves(game, capsys):
+    from actions import Actions
+
     starting_room = game.player.current_room
     first_direction, first_room = first_exit(starting_room)
     second_direction, second_room = first_exit(
@@ -128,6 +129,8 @@ def test_back_can_unwind_multiple_moves(game, capsys):
 
 
 def test_back_cannot_go_before_starting_room(game, capsys):
+    from actions import Actions
+
     starting_room = game.player.current_room
 
     assert Actions.back(game, ["back"], 0) is False
@@ -136,6 +139,8 @@ def test_back_cannot_go_before_starting_room(game, capsys):
 
 
 def test_back_rejects_parameters_without_changing_state(game, capsys):
+    from actions import Actions
+
     starting_room = game.player.current_room
 
     assert Actions.back(game, ["back", "N"], 0) is False
@@ -225,6 +230,8 @@ def test_history_command_displays_previous_rooms(game, capsys):
 
 
 def test_check_command_displays_empty_and_populated_inventory(game, capsys):
+    from item import Item
+
     game.process_command("check")
     assert "Votre inventaire est vide." in capsys.readouterr().out
 
@@ -257,6 +264,8 @@ def test_take_command_moves_item_to_player_inventory(game, capsys):
 
 
 def test_take_command_rejects_missing_and_overweight_items(game, capsys):
+    from item import Item
+
     game.process_command("take sword")
     assert "ne se trouve pas" in capsys.readouterr().out
 
