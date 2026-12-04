@@ -1,7 +1,26 @@
 """# Define the Room class."""
 
 class Room:
-    """The Room class represents a room in the game."""
+    """The Room class represents a room in the game.
+
+    Attributes:
+        name: The name of the room.
+        description: The description of the room.
+        image: The optional image associated with the room.
+        exits: The rooms reachable by each exit direction.
+        get_exit_string: The method used to format available exits.
+
+    Methods:
+        __init__: Initialize a room.
+        get_exit: Return the room reached by a direction.
+        get_exit_string: Return a formatted string of available exits.
+        get_long_description: Return the room description and exits.
+
+    Examples:
+        >>> room = Room("Hall", "dans un grand hall")
+        >>> room.name
+        'Hall'
+    """
 
 
     # Define the constructor.

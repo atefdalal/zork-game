@@ -1,8 +1,21 @@
 """Define the Player class."""
 
 class Player():
-    """The Player class represents the player in the game."""
+    """The Player class represents the player in the game.
 
+    Attributes:
+        name: The name of the player.
+        current_room: The room where the player is currently located.
+
+    Methods:
+        __init__: Initialize a new player.
+        move: Move the player to an adjacent room.
+
+    Examples:
+        >>> player = Player("Alice")
+        >>> player.name
+        'Alice'
+    """
 
     def __init__(self, name):
         """
