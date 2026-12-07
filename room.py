@@ -8,10 +8,11 @@ class Room:
         name (str): Le nom du lieu.
         description (str): La description du lieu.
         image (str): Le nom du fichier image associé au lieu (optionnel).
-        exits (dict): Dictionnaire associant les directions ('N', 'E', 'S', 'O') aux lieux voisins.
+        preposition (str): Le mot avant la description ('dans' ou 'sur').
+        exits (dict): Dictionnaire associant les directions ('N', 'E', 'S', 'O', 'U', 'D') aux lieux voisins.
 
     Methods:
-        __init__(self, name, description, image=None): Initialise un lieu.
+        __init__(self, name, description, image=None, preposition="dans"): Initialise un lieu.
         get_exit(self, direction): Retourne le lieu dans la direction donnée s'il existe.
         get_exit_string(self): Retourne une chaîne de caractères listant les sorties disponibles.
         get_long_description(self): Retourne la description complète du lieu avec ses sorties.
@@ -25,7 +26,7 @@ class Room:
     """
 
     # Define the constructor.
-    def __init__(self, name, description, image=None):
+    def __init__(self, name, description, image=None, preposition="dans"):
         """Initialize a Room with a name and description.
 
         >>> room = Room("Hall", "dans un grand hall")
@@ -37,10 +38,13 @@ class Room:
         {}
         >>> room.image is None
         True
+        >>> room.preposition
+        'dans'
         """
         self.name = name
         self.description = description
         self.image = image  # Path to image file (PNG/JPG) for this room
+        self.preposition = preposition
         self.exits = {}
 
     # Define the get_exit method.
@@ -82,8 +86,8 @@ class Room:
     def get_long_description(self):
         """Return a long description of this room including exits.
 
-        >>> room1 = Room("Hall", "dans un grand hall")
-        >>> room2 = Room("Kitchen", "dans une cuisine")
+        >>> room1 = Room("Hall", "un grand hall")
+        >>> room2 = Room("Kitchen", "une cuisine")
         >>> room1.exits["N"] = room2
         >>> print(room1.get_long_description()) # doctest: +ELLIPSIS
         <BLANKLINE>
@@ -91,5 +95,12 @@ class Room:
         <BLANKLINE>
         Sorties: ...
         <BLANKLINE>
+        >>> beach = Room("Plage", "une plage de sable gris", preposition="sur")
+        >>> print(beach.get_long_description())
+        <BLANKLINE>
+        Vous êtes sur une plage de sable gris
+        <BLANKLINE>
+        Sorties:
+        <BLANKLINE>
         """
-        return f"\nVous êtes dans {self.description}\n\n{self.get_exit_string()}\n"
+        return f"\nVous êtes {self.preposition} {self.description}\n\n{self.get_exit_string()}\n"

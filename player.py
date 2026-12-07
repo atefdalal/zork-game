@@ -50,7 +50,7 @@ class Player():
         """Move the player in the specified direction.
 
         Args:
-            direction (str): The direction to move (N, E, S, O).
+            direction (str): The direction to move (N, E, S, O, U, D).
 
         Returns:
             bool: True if the move was successful, False otherwise.
@@ -58,27 +58,27 @@ class Player():
         Examples:
             >>> from room import Room
             >>> player = Player("Dave")
-            >>> room1 = Room("Room1", "in room 1")
-            >>> room2 = Room("Room2", "in room 2")
-            >>> room3 = Room("Room3", "in room 3")
+            >>> room1 = Room("Room1", "la pièce 1")
+            >>> room2 = Room("Room2", "la pièce 2")
+            >>> room3 = Room("Room3", "la pièce 3")
             >>> room1.exits = {"N": room2, "E": None, "S": None, "O": None}
             >>> room2.exits = {"S": room1, "E": room3, "O": None}
             >>> player.current_room = room1
             >>> player.move("N") # doctest: +ELLIPSIS
             <BLANKLINE>
-            Vous êtes in room 2
+            Vous êtes dans la pièce 2
             ...
             True
             >>> player.current_room.name
             'Room2'
             >>> player.move("E") # doctest: +ELLIPSIS
             <BLANKLINE>
-            Vous êtes in room 3
+            Vous êtes dans la pièce 3
             ...
             True
         """
         # Get the next room from the exits dictionary of the current room.
-        next_room = self.current_room.exits[direction]
+        next_room = self.current_room.get_exit(direction)
 
         # If the next room is None, print an error message and return False.
         if next_room is None:

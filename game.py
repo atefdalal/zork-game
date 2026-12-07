@@ -22,6 +22,10 @@ class Game:
         self.rooms = []
         self.commands = {}
         self.player = None
+        self.directions = set()
+        # Full words the player can type instead of the letter
+        self.direction_words = {"NORD": "N", "SUD": "S", "EST": "E",
+                                "OUEST": "O", "HAUT": "U", "BAS": "D"}
 
     # Setup the game
     def setup(self, player_name=None):
@@ -42,7 +46,7 @@ class Game:
                                         , Actions.quit
                                         , 0)
         self.commands["go"] = Command("go"
-                                      , " <N|E|S|O> : se déplacer dans une direction cardinale"
+                                      , " <direction> : se déplacer (N, E, S, O, U, D)"
                                       , Actions.go
                                       , 1)
         self.commands["history"] = Command("history"
@@ -58,35 +62,49 @@ class Game:
     def _setup_rooms(self):
         """Initialize all rooms and their exits."""
         # Create rooms with their associated images
-        s = "une forêt enchantée, avec une brise légère à travers la cime des arbres."
-        forest = Room("Forest", s, image="forest.png")
+        s = "une plage où l'avion s'est écrasé. Il y a des débris partout."
+        beach = Room("Plage", s, image="plage.png", preposition="sur")
 
-        s = "une immense tour en pierre qui s'élève au dessus des nuages."
-        tower = Room("Tower", s, image="tower.png")
+        s = "l'épave de l'avion. Il y a des valises par terre."
+        wreck = Room("Epave", s, image="epave.png")
 
-        s = "une grotte profonde et sombre. Des voix proviennent des profondeurs."
-        cave = Room("Cave", s, image="cave.png")
+        s = "le campement des survivants, sous une aile de l'avion."
+        camp = Room("Campement", s, image="campement.png")
 
-        s = "un chalet au toit de chaume. Une épaisse fumée verte sort de la cheminée."
-        cottage = Room("Cottage", s, image="cottage.png")
+        s = "une jungle très dense. Le brouillard est épais ici."
+        jungle = Room("Jungle", s, image="jungle.png")
 
-        s = "un marécage vaseux, sombre et ténébreux. L'eau bouillonne."
-        swamp = Room("Swamp", s, image="swamp.png")
+        s = "un vieux bunker plein de rouille."
+        bunker = Room("Bunker", s, image="bunker.png")
 
-        s = "un château fort avec un pont levis et des tours à la flèche en or massif."
-        castle = Room("Castle", s, image="castle.png")
+        s = "une falaise avec beaucoup de vent. Un chemin descend vers la plage."
+        cliff = Room("Falaise", s, image="falaise.png", preposition="sur")
+
+        s = "une salle des machines toute noire. Il y a un vieux générateur."
+        machine_room = Room("Salle des machines", s, image="salle_machines.png")
+
+        s = "un vieux phare. La lumière est éteinte."
+        lighthouse = Room("Phare", s, image="phare.png")
 
         # Add rooms to game
-        for room in [forest, tower, cave, cottage, swamp, castle]:
+        rooms = [beach, wreck, camp, jungle, bunker, machine_room, cliff, lighthouse]
+        for room in rooms:
             self.rooms.append(room)
 
         # Create exits
-        forest.exits = {"N": cave, "E": None, "S": castle, "O": None}
-        tower.exits = {"N": cottage, "E": None, "S": None, "O": None}
-        cave.exits = {"N": None, "E": cottage, "S": forest, "O": None}
-        cottage.exits = {"N": None, "E": None, "S": tower, "O": cave}
-        swamp.exits = {"N": tower, "E": None, "S": None, "O": castle}
-        castle.exits = {"N": forest, "E": swamp, "S": None, "O": None}
+        beach.exits = {"N": camp, "E": None, "S": None, "O": wreck, "U": None, "D": None}
+        wreck.exits = {"N": None, "E": beach, "S": None, "O": None, "U": None, "D": None}
+        camp.exits = {"N": jungle, "E": None, "S": beach, "O": None, "U": None, "D": None}
+        jungle.exits = {"N": None, "E": cliff, "S": camp, "O": bunker, "U": None, "D": None}
+        bunker.exits = {"N": None, "E": jungle, "S": None, "O": None, "U": None, "D": machine_room}
+        machine_room.exits = {"N": None, "E": None, "S": None, "O": None, "U": bunker, "D": None}
+        # One way: we can go from Falaise to Plage but not back
+        cliff.exits = {"N": None, "E": lighthouse, "S": beach, "O": jungle, "U": None, "D": None}
+        lighthouse.exits = {"N": None, "E": None, "S": None, "O": cliff, "U": None, "D": None}
+
+        # Add all the directions used in the map
+        for room in self.rooms:
+            self.directions.update(room.exits.keys())
 
 
     def _setup_player(self, player_name=None):
@@ -95,8 +113,8 @@ class Game:
             player_name = input("\nEntrez votre nom: ")
 
         self.player = Player(player_name)
-        # Find swamp room by name instead of using index
-        starting_room_name = "Swamp"
+        # Find the starting room by name instead of using index
+        starting_room_name = "Plage"
         starting_room = next((room for room in self.rooms if room.name == starting_room_name))
         self.player.current_room = starting_room
 

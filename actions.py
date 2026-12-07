@@ -27,7 +27,7 @@ class Actions:
     def go(game, list_of_words, number_of_parameters):
         """
         Move the player in the direction specified by the parameter.
-        The parameter must be a cardinal direction (N, E, S, O).
+        The parameter must be a direction (N, E, S, O, U, D).
 
         Args:
             game (Game): The game object.
@@ -42,12 +42,22 @@ class Actions:
         >>> from game import Game
         >>> game = Game()
         >>> game.setup("TestPlayer")
-        >>> Actions.go(game, ["go", "N"], 1)
+        >>> Actions.go(game, ["go", "N"], 1) # doctest: +ELLIPSIS
         <BLANKLINE>
-        Vous êtes dans une immense tour en pierre qui s'élève au dessus des nuages.
+        Vous êtes dans le campement des survivants, sous une aile de l'avion.
         <BLANKLINE>
-        Sorties: N, S, O
+        Sorties: N, S
+        ...
+        True
+        >>> Actions.go(game, ["go", "H"], 1)
         <BLANKLINE>
+        Direction 'H' non reconnue.
+        <BLANKLINE>
+        False
+        >>> Actions.go(game, ["go", "sud"], 1) # doctest: +ELLIPSIS
+        <BLANKLINE>
+        Vous êtes sur une plage où l'avion s'est écrasé. Il y a des débris partout.
+        ...
         True
         >>> Actions.go(game, ["go", "N", "E"], 1)
         <BLANKLINE>
@@ -71,10 +81,16 @@ class Actions:
             return False
 
         # Get the direction from the list of words.
-        direction = list_of_words[1]
+        direction = list_of_words[1].upper()
+        # If the player wrote the full word (ex: OUEST), keep only the letter
+        if direction in game.direction_words:
+            direction = game.direction_words[direction]
+        # Check that the direction exists
+        if direction not in game.directions:
+            print(f"\nDirection '{list_of_words[1]}' non reconnue.\n")
+            return False
         # Move the player in the direction specified by the parameter.
-        player.move(direction)
-        return True
+        return player.move(direction)
 
 
     @staticmethod
@@ -150,7 +166,9 @@ class Actions:
         Voici les commandes disponibles:
             - help : afficher cette aide
             - quit : quitter le jeu
-            - go <direction> : se déplacer dans une direction cardinale (N, E, S, O)
+            - go <direction> : se déplacer (N, E, S, O, U, D)
+            - history : voir l'historique des pièces visitées
+            - back : revenir en arrière
         <BLANKLINE>
         True
         >>> Actions.help(game, ["help", "N"], 0)
@@ -177,6 +195,7 @@ class Actions:
         for command in game.commands.values():
             print("\t- " + str(command))
         print()
+        return True
 
     @staticmethod
     def history(game, list_of_words, number_of_parameters):
