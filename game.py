@@ -45,6 +45,14 @@ class Game:
                                       , " <N|E|S|O> : se déplacer dans une direction cardinale"
                                       , Actions.go
                                       , 1)
+        self.commands["history"] = Command("history"
+                                        , " : voir l'historique des pièces visitées"
+                                        , Actions.history
+                                        , 0)
+        self.commands["back"] = Command("back"
+                                        , " : revenir en arrière"
+                                        , Actions.back
+                                        , 0)
 
 
     def _setup_rooms(self):
