@@ -57,6 +57,7 @@ def _class_attributes(class_node):
     for node in ast.walk(class_node):
         if (
             isinstance(node, ast.Attribute)
+            and isinstance(node.ctx, ast.Store)
             and isinstance(node.value, ast.Name)
             and node.value.id == "self"
         ):
