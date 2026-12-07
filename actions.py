@@ -177,4 +177,27 @@ class Actions:
         for command in game.commands.values():
             print("\t- " + str(command))
         print()
+
+    @staticmethod
+    def history(game, list_of_words, number_of_parameters):
+        n = len(list_of_words)
+        # If the number of parameters is incorrect, print an error message and return False.
+        if n != number_of_parameters + 1:
+            command_word = list_of_words[0]
+            print(MSG0.format(command_word=command_word))
+            return False
+
+        print(game.player.get_history())
         return True
+
+    @staticmethod
+    def back(game, list_of_words, number_of_parameters):
+        n = len(list_of_words)
+        # If the number of parameters is incorrect, print an error message and return False.
+        if n != number_of_parameters + 1:
+            command_word = list_of_words[0]
+            print(MSG0.format(command_word=command_word))
+            return False
+        
+        return game.player.back()
+

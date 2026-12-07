@@ -2,26 +2,27 @@
 
 class Room:
     """The Room class represents a room in the game.
+    Chaque lieu possède un nom, une description, une image optionnelle et des sorties vers d'autres lieux.
 
-    Attributes:
-        name: The name of the room.
-        description: The description of the room.
-        image: The optional image associated with the room.
-        exits: The rooms reachable by each exit direction.
-        get_exit_string: The method used to format available exits.
+    Attributs :
+        name (str) : Le nom du lieu.
+        description (str) : La description du lieu.
+        image (str) : Le nom du fichier image associé au lieu (optionnel).
+        exits (dict) : Dictionnaire associant les directions ('N', 'E', 'S', 'O') aux lieux voisins.
 
-    Methods:
-        __init__: Initialize a room.
-        get_exit: Return the room reached by a direction.
-        get_exit_string: Return a formatted string of available exits.
-        get_long_description: Return the room description and exits.
+    Méthodes :
+        __init__(self, name, description, image=None) : Initialise un lieu.
+        get_exit(self, direction) : Retourne le lieu dans la direction donnée s'il existe.
+        get_exit_string(self) : Retourne une chaîne de caractères listant les sorties disponibles.
+        get_long_description(self) : Retourne la description complète du lieu avec ses sorties.
 
-    Examples:
-        >>> room = Room("Hall", "dans un grand hall")
-        >>> room.name
-        'Hall'
+    Exemples :
+        >>> room1 = Room("Hall", "un grand hall")
+        >>> room2 = Room("Kitchen", "une cuisine")
+        >>> room1.exits["N"] = room2
+        >>> room1.get_exit("N") == room2
+        True
     """
-
 
     # Define the constructor.
     def __init__(self, name, description, image=None):
@@ -99,4 +100,4 @@ class Room:
         Sorties: ...
         <BLANKLINE>
         """
-        return f"\nVous êtes {self.description}\n\n{self.get_exit_string()}\n"
+        return f"\nVous êtes dans {self.description}\n\n{self.get_exit_string()}\n"

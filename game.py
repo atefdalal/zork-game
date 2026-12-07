@@ -45,27 +45,35 @@ class Game:
                                       , " <N|E|S|O> : se déplacer dans une direction cardinale"
                                       , Actions.go
                                       , 1)
+        self.commands["history"] = Command("history"
+                                        , " : voir l'historique des pièces visitées"
+                                        , Actions.history
+                                        , 0)
+        self.commands["back"] = Command("back"
+                                        , " : revenir en arrière"
+                                        , Actions.back
+                                        , 0)
 
 
     def _setup_rooms(self):
         """Initialize all rooms and their exits."""
         # Create rooms with their associated images
-        s = "dans une forêt enchantée, avec une brise légère à travers la cime des arbres."
+        s = "une forêt enchantée, avec une brise légère à travers la cime des arbres."
         forest = Room("Forest", s, image="forest.png")
 
-        s = "dans une immense tour en pierre qui s'élève au dessus des nuages."
+        s = "une immense tour en pierre qui s'élève au dessus des nuages."
         tower = Room("Tower", s, image="tower.png")
 
-        s = "dans une grotte profonde et sombre. Des voix proviennent des profondeurs."
+        s = "une grotte profonde et sombre. Des voix proviennent des profondeurs."
         cave = Room("Cave", s, image="cave.png")
 
-        s = "dans un chalet au toit de chaume. Une épaisse fumée verte sort de la cheminée."
+        s = "un chalet au toit de chaume. Une épaisse fumée verte sort de la cheminée."
         cottage = Room("Cottage", s, image="cottage.png")
 
-        s = "dans un marécage vaseux, sombre et ténébreux. L'eau bouillonne."
+        s = "un marécage vaseux, sombre et ténébreux. L'eau bouillonne."
         swamp = Room("Swamp", s, image="swamp.png")
 
-        s = "dans un château fort avec un pont levis et des tours à la flèche en or massif."
+        s = "un château fort avec un pont levis et des tours à la flèche en or massif."
         castle = Room("Castle", s, image="castle.png")
 
         # Add rooms to game
@@ -73,8 +81,8 @@ class Game:
             self.rooms.append(room)
 
         # Create exits
-        forest.exits = {"N": cave, "E": tower, "S": castle, "O": None}
-        tower.exits = {"N": cottage, "E": None, "S": swamp, "O": forest}
+        forest.exits = {"N": cave, "E": None, "S": castle, "O": None}
+        tower.exits = {"N": cottage, "E": None, "S": None, "O": None}
         cave.exits = {"N": None, "E": cottage, "S": forest, "O": None}
         cottage.exits = {"N": None, "E": None, "S": tower, "O": cave}
         swamp.exits = {"N": tower, "E": None, "S": None, "O": castle}
@@ -109,9 +117,12 @@ class Game:
     def process_command(self, command_string) -> None:
         """Process the command entered by the player."""
 
+        if not command_string.strip():
+            return
+        
         # Split the command string into a list of words
-        list_of_words = command_string.split(" ")
-
+        list_of_words = command_string.strip().split(" ")
+        
         command_word = list_of_words[0]
 
         # If the command is not recognized, print an error message

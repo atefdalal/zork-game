@@ -1,4 +1,4 @@
-# TBA - Jeu d'Aventure Textuel - Interface graphique
+# TBA - Jeuu d'Aventure Textuel - Interface graphique
 
 Ce repository contient la une version minimale du jeu d'aventure TBA (Text-Based Adventure) avec une interface graphique.
 
