@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import ttk, simpledialog
 
 from room import Room
+from item import Item
 from player import Player
 from command import Command
 from actions import Actions
@@ -57,6 +58,22 @@ class Game:
                                         , " : revenir en arrière"
                                         , Actions.back
                                         , 0)
+        self.commands["look"] = Command("look"
+                                        , " : regarder ce qu'il y a dans le lieu"
+                                        , Actions.look
+                                        , 0)
+        self.commands["take"] = Command("take"
+                                        , " <objet> : prendre un objet"
+                                        , Actions.take
+                                        , 1)
+        self.commands["drop"] = Command("drop"
+                                        , " <objet> : poser un objet"
+                                        , Actions.drop
+                                        , 1)
+        self.commands["check"] = Command("check"
+                                         , " : voir son inventaire"
+                                         , Actions.check
+                                         , 0)
 
 
     def _setup_rooms(self):
@@ -105,6 +122,16 @@ class Game:
         # Add all the directions used in the map
         for room in self.rooms:
             self.directions.update(room.exits.keys())
+
+        # Put the items in the rooms
+        lamp = Item("lampe", "une lampe torche qui marche encore", 2)
+        kit = Item("trousse", "une trousse de soins", 1)
+        diary = Item("journal", "le journal du chercheur", 1)
+        card = Item("carte", "une carte d'accès magnétique", 1)
+        wreck.inventory["lampe"] = lamp
+        wreck.inventory["trousse"] = kit
+        bunker.inventory["journal"] = diary
+        machine_room.inventory["carte"] = card
 
 
     def _setup_player(self, player_name=None):

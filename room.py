@@ -10,12 +10,14 @@ class Room:
         image (str): Le nom du fichier image associé au lieu (optionnel).
         preposition (str): Le mot avant la description ('dans' ou 'sur').
         exits (dict): Dictionnaire associant les directions ('N', 'E', 'S', 'O', 'U', 'D') aux lieux voisins.
+        inventory (dict): Les objets présents dans le lieu (nom -> Item).
 
     Methods:
         __init__(self, name, description, image=None, preposition="dans"): Initialise un lieu.
         get_exit(self, direction): Retourne le lieu dans la direction donnée s'il existe.
         get_exit_string(self): Retourne une chaîne de caractères listant les sorties disponibles.
         get_long_description(self): Retourne la description complète du lieu avec ses sorties.
+        get_inventory(self): Retourne la liste des objets présents dans le lieu.
 
     Examples:
         >>> room1 = Room("Hall", "un grand hall")
@@ -40,12 +42,15 @@ class Room:
         True
         >>> room.preposition
         'dans'
+        >>> room.inventory
+        {}
         """
         self.name = name
         self.description = description
         self.image = image  # Path to image file (PNG/JPG) for this room
         self.preposition = preposition
         self.exits = {}
+        self.inventory = {}
 
     # Define the get_exit method.
     def get_exit(self, direction):
@@ -104,3 +109,23 @@ class Room:
         <BLANKLINE>
         """
         return f"\nVous êtes {self.preposition} {self.description}\n\n{self.get_exit_string()}\n"
+
+    def get_inventory(self):
+        """Return the list of the items in the room.
+
+        >>> from item import Item
+        >>> room = Room("Epave", "l'épave de l'avion.")
+        >>> print(room.get_inventory())
+        Il n'y a rien ici.
+        >>> room.inventory["lampe"] = Item("lampe", "une lampe torche", 2)
+        >>> print(room.get_inventory())
+        La pièce contient :
+            - lampe : une lampe torche (2 kg)
+        """
+        if len(self.inventory) == 0:
+            return "Il n'y a rien ici."
+
+        msg = "La pièce contient :"
+        for item in self.inventory.values():
+            msg = msg + f"\n    - {item}"
+        return msg

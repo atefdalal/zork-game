@@ -8,12 +8,14 @@ class Player():
         name (str): Le nom du joueur.
         current_room (Room): Le lieu dans lequel se trouve actuellement le joueur.
         history (list): L'historique des lieux visités par le joueur.
+        inventory (dict): Les objets que le joueur porte (nom -> Item).
 
     Methods:
         __init__(self, name): Initialise un nouveau joueur.
         move(self, direction): Déplace le joueur dans la direction indiquée.
         get_history(self): Retourne l'historique des pièces visitées.
         back(self): Ramène le joueur dans la pièce précédente.
+        get_inventory(self): Retourne la liste des objets du joueur.
 
     Examples:
         >>> from room import Room
@@ -45,6 +47,7 @@ class Player():
         self.name = name
         self.current_room = None
         self.history = []
+        self.inventory = {}
 
     def move(self, direction):
         """Move the player in the specified direction.
@@ -151,3 +154,23 @@ class Player():
             print("Pas possible de revenir en arrière")
 
             return False
+
+    def get_inventory(self):
+        """Return the list of the items carried by the player.
+
+        >>> from item import Item
+        >>> player = Player("Alice")
+        >>> print(player.get_inventory())
+        Votre inventaire est vide.
+        >>> player.inventory["trousse"] = Item("trousse", "une trousse de soins", 1)
+        >>> print(player.get_inventory())
+        Vous disposez des items suivants :
+            - trousse : une trousse de soins (1 kg)
+        """
+        if len(self.inventory) == 0:
+            return "Votre inventaire est vide."
+
+        msg = "Vous disposez des items suivants :"
+        for item in self.inventory.values():
+            msg = msg + f"\n    - {item}"
+        return msg
